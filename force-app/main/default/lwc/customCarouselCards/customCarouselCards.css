@@ -1,0 +1,36 @@
+/* Keep the whole carousel inside the 446x520 window but responsive */
+.rc {
+  max-width: 446px;
+  max-height: 520px;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slds-carousel__panels { flex: 1; }
+
+/* Make sure the active dot visibly turns blue in all themes */
+.slds-carousel__indicator .slds-carousel__indicator-action::before {
+  /* dot base (ensures dot always visible) */
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid #c9c9c9;
+}
+/* Force the first indicator to show blue immediately */
+.slds-carousel__indicator.slds-is-active .slds-carousel__indicator-action::before {
+  background-color: #0176d3; /* Salesforce blue */
+  border-color: #0176d3;
+}
+
+/* Center dots; keep them on-screen */
+.slds-carousel__indicators {
+  justify-content: center;
+  padding: 8px 0 10px;
+}
+
+.slds-carousel {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}

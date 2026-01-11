@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+	<apiVersion>60</apiVersion>
+	<isExposed>true</isExposed>
+	<targets>
+		<target>lightningCommunity__Page</target>
+		<target>lightningCommunity__Default</target>
+		<target>lightningCommunity__Page_Layout</target>
+		<target>lightningCommunity__Theme_Layout</target>
+	</targets>
+		
+		<targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="timeout" type="Integer" label="Timeout (in seconds)" default="5" description="Timeout in seconds before the chat pops up automatically."/>
+            <property name="orgId" type="String" label="Org ID" description="Your Salesforce Org ID."/>
+            <property name="deploymentName" type="String" label="Deployment Name" description="Name of your messaging deployment."/>
+            <property name="baseUrl" type="String" label="Base URL" description="Base URL for your messaging deployment."/>
+            <property name="scrt2Url" type="String" label="SCRT2 URL" description="SCRT2 URL for secure communication."/>
+            <property name="language" type="String" label="Language" default="en_US" description="Language setting for the chat."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

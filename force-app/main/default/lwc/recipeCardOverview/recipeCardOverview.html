@@ -1,0 +1,90 @@
+<template>
+    <div class="recipe-card" onclick={handleClick}>
+        <!-- Recipe Image -->
+        <template if:true={recipe.imageUrl}>
+            <img src={recipe.imageUrl} alt={recipe.title} class="recipe-image" />
+        </template>
+        <template if:false={recipe.imageUrl}>
+            <div class="recipe-placeholder"></div>
+        </template>
+
+        <!-- Card Body -->
+        <div class="recipe-body">
+            <!-- Title -->
+            <h3 class="recipe-title" title={recipe.title}>{recipe.title}</h3>
+
+            <!-- Meta -->
+            <div class="recipe-meta">
+                
+                    <span class="meta-item">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 15" fill="none">
+                            <g clip-path="url(#clip0_420_278)">
+                                <path d="M6.99416 2.14172C3.77416 2.14172 1.16666 4.75506 1.16666 7.97506C1.16666 11.1951 3.77416 13.8084 6.99416 13.8084C10.22 13.8084 12.8333 11.1951 12.8333 7.97506C12.8333 4.75506 10.22 2.14172 6.99416 2.14172ZM6.99999 12.6417C4.42166 12.6417 2.33332 10.5534 2.33332 7.97506C2.33332 5.39672 4.42166 3.30839 6.99999 3.30839C9.57832 3.30839 11.6667 5.39672 11.6667 7.97506C11.6667 10.5534 9.57832 12.6417 6.99999 12.6417Z" fill="#A8A39E"/>
+                                <path d="M7.29166 5.05835H6.41666V8.55835L9.47916 10.3958L9.91666 9.67835L7.29166 8.12085V5.05835Z" fill="#A8A39E"/>
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_420_278">
+                                    <rect width="14" height="14" fill="white" transform="translate(0 0.975037)"/>
+                                </clipPath>
+                            </defs>
+                        </svg>
+                        <span class="recipeDetailText">
+                            Prep: {recipe.prepTime} min
+                        </span>
+                    </span>
+                    <span class="meta-item">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="15" viewBox="0 0 14 15" fill="none">
+                            <path d="M1.75 5.6417H12.25V10.8917C12.25 11.3778 12.0799 11.791 11.7396 12.1313C11.3993 12.4716 10.9861 12.6417 10.5 12.6417H3.5C3.01389 12.6417 2.60069 12.4716 2.26042 12.1313C1.92014 11.791 1.75 11.3778 1.75 10.8917V5.6417ZM2.91667 6.80837V10.8917C2.91667 11.057 2.97257 11.1955 3.08438 11.3073C3.19618 11.4191 3.33472 11.475 3.5 11.475H10.5C10.6653 11.475 10.8038 11.4191 10.9156 11.3073C11.0274 11.1955 11.0833 11.057 11.0833 10.8917V6.80837H2.91667ZM1.75 5.05837V3.8917H5.25V3.30837C5.25 3.14309 5.3059 3.00455 5.41771 2.89274C5.52951 2.78094 5.66806 2.72504 5.83333 2.72504H8.16667C8.33194 2.72504 8.47049 2.78094 8.58229 2.89274C8.6941 3.00455 8.75 3.14309 8.75 3.30837V3.8917H12.25V5.05837H1.75Z" fill="#A8A39E"/>
+                        </svg>
+                        <span class="recipeDetailText">
+                            Cook: {recipe.cookTime} min
+                        </span>
+
+                    </span>
+                
+                <template if:true={showServings}>
+                    <div class="meta-item">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 15" fill="none">
+                            <g clip-path="url(#clip0_420_288)">
+                                <path d="M9.72403 8.63428C10.5232 9.17678 11.0832 9.91178 11.0832 10.8918V12.6418H13.4165V10.8918C13.4165 9.62011 
+                                    11.334 8.86761 9.72403 8.63428Z" fill="#A8A39E"/>
+                                <path d="M8.74986 7.97508C10.039 7.97508 11.0832 6.93091 11.0832 5.64174C11.0832 4.35258 10.039 3.30841 8.74986 
+                                    3.30841C8.4757 3.30841 8.21903 3.36674 7.97403 3.44841C8.4582 4.04924 8.74986 4.81341 8.74986 5.64174C8.74986 6.47008 8.4582 7.23424 7.97403 7.83508C8.21903 7.91674 8.4757 7.97508 8.74986 7.97508Z" fill="#A8A39E"/>
+                                <path d="M5.24984 7.97508C6.539 7.97508 7.58317 6.93091 7.58317 5.64174C7.58317 4.35258 6.539 3.30841 5.24984 
+                                    3.30841C3.96067 3.30841 2.9165 4.35258 2.9165 5.64174C2.9165 6.93091 3.96067 7.97508 5.24984 7.97508ZM5.24984 4.47508C5.8915 4.47508 6.4165 5.00008 6.4165 5.64174C6.4165 6.28341 5.8915 6.80841 5.24984 6.80841C4.60817 6.80841 4.08317 6.28341 4.08317 5.64174C4.08317 5.00008 4.60817 4.47508 5.24984 4.47508Z" fill="#A8A39E"/>
+                                <path d="M5.24986 8.55841C3.69236 8.55841 0.583191 9.34008 0.583191 10.8917V12.6417H9.91652V10.8917C9.91652 9.34008 
+                                    6.80736 8.55841 5.24986 8.55841ZM8.74986 11.4751H1.74986V10.8976C1.86652 10.4776 3.67486 9.72508 5.24986 9.72508C6.82486 9.72508 8.63319 10.4776 8.74986 10.8917V11.4751Z" fill="#A8A39E"/>
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_420_288">
+                                    <rect width="14" height="14" fill="white" transform="translate(0 0.975037)"/>
+                                </clipPath>
+                            </defs>
+                        </svg>
+                            <span class="recipeDetailText">
+                                Serves: {recipe.servings}
+                            </span>
+                    </div>
+                </template>
+            </div>
+
+            <!-- CTA -->
+            <button class="recipe-btn" onclick={handleClick}>
+
+                <span class="recipe-cta">
+                    VIEW FULL RECIPE
+                </span>
+
+                <svg class="btn-icon" viewBox="0 0 24 24">
+                    <path d="M14 3v2h3.59L10 12.59
+                             11.41 14 19 6.41V10h2V3zM5
+                             5h4V3H5c-1.1 0-2 .9-2
+                             2v14c0 1.1.9 2 2
+                             2h14c1.1 0 2-.9
+                             2-2v-4h-2v4H5z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+</template>

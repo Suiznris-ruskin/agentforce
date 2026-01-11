@@ -1,0 +1,48 @@
+<template>
+    <section class="slds-carousel rc" aria-roledescription="carousel">
+        <div class="slds-carousel__stage"
+            onkeydown={handleKeydown}
+            ontouchstart={handleTouchStart}
+            ontouchend={handleTouchEnd}>
+            <div class="slds-carousel__panels" aria-live="polite">
+                <template for:each={slides} for:item="slide">
+                    <div
+                        key={slide.id}
+                        id={slide.panelId}
+                        class={slide.panelClass}
+                        role="tabpanel"
+                        aria-hidden={slide.ariaHidden}>
+                        <div class=" slds-text-link_reset">
+                            <!-- slds-carousel__panel-action-->
+                            <template lwc:if={showRecipes}>
+                                <c-recipe-card-overview recipe={slide}></c-recipe-card-overview>
+                            </template>
+                            <template lwc:else>
+                                <c-product-card product-data={slide}></c-product-card>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <!-- Indicators -->
+            <ul class="slds-carousel__indicators" role="tablist">
+                <template for:each={slides} for:item="slide" for:index="i">
+                    <li key={slide.id} class={slide.indicatorClass} role="presentation">
+                        <a 
+                            class={slide.buttonClass}
+                            id={slide.indicatorId}
+                            role="tab"
+                            aria-selected={slide.ariaSelected}
+                            aria-controls={slide.panelId}
+                            tabindex={slide.tabIndex}
+                            data-index={i}
+                            onclick={goToSlide}>
+                            <!-- class="slds-carousel__indicator-action"-->
+                            <span class="slds-assistive-text">Go to slide {slide.humanIndex}</span>
+                        </a>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </section>
+</template>

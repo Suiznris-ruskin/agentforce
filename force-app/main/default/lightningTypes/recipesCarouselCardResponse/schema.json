@@ -1,0 +1,5 @@
+{
+  "title" : "Recipe carousel card Details Response",
+  "description" : "Recipe carousel card Details Response",
+  "lightning:type" : "@apexClassType/c__CarouselCardJsonData"
+}

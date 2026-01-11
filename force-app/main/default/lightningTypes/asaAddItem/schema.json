@@ -1,0 +1,5 @@
+{
+  "title" : "ASA Add Item Response",
+  "description" : "Add item component with quantity selector for ASA",
+  "lightning:type" : "@apexClassType/c__AsaAddItemData"
+}

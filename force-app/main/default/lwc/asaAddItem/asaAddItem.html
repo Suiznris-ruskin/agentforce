@@ -1,0 +1,108 @@
+<template>
+    <div class="add-item-container">
+        <!-- Error message -->
+        <template if:true={errorMessage}>
+            <div class="error-message">
+                {errorMessage}
+            </div>
+        </template>
+        
+        <!-- Single Mode -->
+        <template if:true={isSingleMode}>
+            <template if:true={singleItem}>
+                <div class="item-card single">
+                    <!-- Item Name (as title) -->
+                    <h2 class="item-name">{singleItem.name}</h2>
+                    
+                    <!-- Description (optional) -->
+                    <template if:true={singleItem.hasDescription}>
+                        <p class="item-description">{singleItem.description}</p>
+                    </template>
+                    
+                    <!-- Quantity Selector -->
+                    <div class="quantity-section">
+                        <span class="quantity-label">Quantity</span>
+                        <div class="quantity-selector">
+                            <button 
+                                class="quantity-btn"
+                                data-index={singleItem.index}
+                                onclick={handleDecrease}
+                                aria-label="Decrease quantity">
+                                -
+                            </button>
+                            <span class="quantity-value">{singleItem.quantity}</span>
+                            <button 
+                                class="quantity-btn"
+                                data-index={singleItem.index}
+                                onclick={handleIncrease}
+                                aria-label="Increase quantity">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Add Button -->
+                    <template if:true={showAddButton}>
+                        <button class="add-button" onclick={handleAddToCart}>
+                            {addText}
+                        </button>
+                    </template>
+                </div>
+            </template>
+        </template>
+        
+        <!-- Multiple Mode -->
+        <template if:true={isMultipleMode}>
+            <!-- Title (optional) -->
+            <template if:true={showTitle}>
+                <h2 class="section-title">{title}</h2>
+            </template>
+            
+            <!-- Items -->
+            <template if:true={hasItems}>
+                <div class="items-list">
+                    <template for:each={multipleItems} for:item="item">
+                        <div key={item.key} class="item-card multiple">
+                            <!-- Item Name -->
+                            <h3 class="item-name">{item.name}</h3>
+                            
+                            <!-- Description (optional) -->
+                            <template if:true={item.hasDescription}>
+                                <p class="item-description">{item.description}</p>
+                            </template>
+                            
+                            <!-- Quantity Selector -->
+                            <div class="quantity-section">
+                                <span class="quantity-label">Quantity</span>
+                                <div class="quantity-selector">
+                                    <button 
+                                        class="quantity-btn"
+                                        data-index={item.index}
+                                        onclick={handleDecrease}
+                                        aria-label="Decrease quantity">
+                                        -
+                                    </button>
+                                    <span class="quantity-value">{item.quantity}</span>
+                                    <button 
+                                        class="quantity-btn"
+                                        data-index={item.index}
+                                        onclick={handleIncrease}
+                                        aria-label="Increase quantity">
+                                        +
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                
+                <!-- Add Button -->
+                <template if:true={showAddButton}>
+                    <button class="add-button" onclick={handleAddToCart}>
+                        {addText}
+                    </button>
+                </template>
+            </template>
+        </template>
+    </div>
+</template>

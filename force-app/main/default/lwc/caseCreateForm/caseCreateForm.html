@@ -1,0 +1,26 @@
+<template>
+    <lightning-input
+        type="text"
+        value={caseSubject}
+        label="Case Subject"
+        class="slds-m-around_small"
+        onchange={handleCaseSubjectChange}>
+    </lightning-input>
+    <lightning-textarea
+        value={caseDescription}
+        label="Case Description"
+        class="slds-m-around_small"
+        onchange={handleCaseDescriptionChange}>
+    </lightning-textarea>
+    <lightning-button 
+        variant="brand" 
+        icon-size="small"
+        label="Create Case"
+        title="Create Case"
+        icon-position="left"
+        icon-name="utility:check"
+        onclick={createCaseRecord}
+        class="slds-m-around_small"
+        icon-alternative-text="Create Case">
+    </lightning-button>
+</template>

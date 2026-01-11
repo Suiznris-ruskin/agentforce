@@ -1,0 +1,51 @@
+<template>
+    <div class="recipe-card">
+        <!-- Recipe Image -->
+        <div class="recipe-image-container">
+            <img src={recipe.imageUrl} alt={recipe.name} class="recipe-image" />
+        </div>
+        
+        <!-- Recipe Content -->
+        <div class="recipe-content">
+            <!-- Recipe Name and Rating Row -->
+            <div class="recipe-header">
+                <h2 class="recipe-name">{recipe.name}</h2>
+                <div class="rating-container">
+                    <lightning-icon icon-name="utility:favorite" size="x-small" class="star-icon"></lightning-icon>
+                    <span class="rating-text">{recipe.rating}</span>
+                </div>
+            </div>
+            
+            <!-- Recipe Description -->
+            <p class="recipe-description">{recipe.description}</p>
+            
+            <!-- Recipe Details -->
+            <div class="recipe-details">
+                <!-- Cooking Time -->
+                <div class="detail-item">
+                    <lightning-icon icon-name="utility:clock" size="x-small" class="detail-icon"></lightning-icon>
+                    <span class="detail-text">{recipe.cookingTime}</span>
+                </div>
+                
+                <!-- Difficulty Level -->
+                <div class="detail-item">
+                    <lightning-icon icon-name="utility:recipe" size="x-small" class="detail-icon chef-icon"></lightning-icon>
+                    <span class={difficultyClass}>{recipe.difficulty}</span>
+                </div>
+            </div>
+            
+            <!-- Key Ingredients -->
+            <div class="ingredients-section">
+                <p class="ingredients-label">Key Ingredients:</p>
+                <div class="ingredients-tags">
+                    <template for:each={recipe.keyIngredients} for:item="ingredient">
+                        <span key={ingredient} class="ingredient-tag">{ingredient}</span>
+                    </template>
+                    <template if:true={hasMoreIngredients}>
+                        <span class="more-ingredients">+{moreIngredientsCount} more</span>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

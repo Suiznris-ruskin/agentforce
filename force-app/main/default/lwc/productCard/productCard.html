@@ -1,0 +1,40 @@
+<template>
+    <template if:true={productData}>
+        <article class="card" role="group" aria-label="Product">
+            <!-- Image -->
+            <figure class="media">
+                <img src={productImage} alt={imageAlt} loading="lazy" />
+            </figure>
+
+            <!-- Body -->
+            <div class="body">
+                <div class="title-row">
+                    <h2 class="title" title={productTitle}>{productTitle}</h2>
+                    <div class="price">{productPrice}</div>
+                </div>
+
+                <p class="sub">{productDescription}</p>
+
+                <div class="rating">
+                    <lightning-icon
+                        icon-name="utility:favorite"
+                        size="x-small"
+                        alternative-text="Rating"
+                        class="star">
+                    </lightning-icon>
+                    <span class="rating-text">{productRating}</span>
+                </div>
+
+                <button class="cta" type="button" onclick={handleCtaClick}>
+                    <lightning-icon
+                        icon-name={ctaIconName}
+                        size="x-small"
+                        alternative-text="Open">
+                    </lightning-icon>
+                    <span>{ctaLabel}</span>
+                </button>
+            </div>
+        </article>
+    </template>
+    
+</template>

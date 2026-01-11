@@ -1,0 +1,107 @@
+:host {
+    display: block;
+    width: 100%;
+    max-width: 446px;              /* matches the SS width, but stays responsive */
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(16, 24, 40, 0.10);
+    border: 1px solid #F2F4F7;
+}
+
+.media img {
+    display: block;
+    width: 100%;
+    height: 248px;                 /* full-bleed image like the SS */
+    object-fit: cover;
+}
+
+.body {
+    padding: 18px;
+}
+
+/* Title & Price row */
+.title-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: 12px;
+    margin-bottom: 8px;
+}
+
+.title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.35;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    white-space: nowrap;
+}
+
+/* Description */
+.sub {
+    margin: 0 0 12px;
+    color: #6B7280;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+/* Rating row */
+.rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.rating .star {
+    /* make the star yellow like the SS */
+    --slds-c-icon-color-foreground-default: #F59E0B;
+}
+
+.rating-text {
+    font-weight: 600;
+    color: #374151;
+}
+
+/* CTA button styled like an outlined pill */
+.cta {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #E5E7EB;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    cursor: pointer;
+}
+
+.cta:hover {
+    border-color: #D1D5DB;
+    box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.04);
+}
+
+.cta lightning-icon {
+    --slds-c-icon-color-foreground-default: #111827;
+}
+
+/* Responsiveness for narrow containers */
+@media (max-width: 420px) {
+    .media img { height: 220px; }
+    .title, .price { font-size: 16px; }
+    .sub { font-size: 14px; }
+}

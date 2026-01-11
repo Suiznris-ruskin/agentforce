@@ -1,0 +1,5 @@
+{
+  "title" : "ASA Lead Form Response",
+  "description" : "Lead form component for ASA",
+  "lightning:type" : "@apexClassType/c__AsaLeadFormData"
+}

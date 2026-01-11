@@ -1,0 +1,128 @@
+/*
+ * Author: Palash Dubey
+ * Use Case: Display recipe details in the carousel.
+ * Description: CSS finalized based on all design specifications and clarifications.
+ */
+
+/* Main card container */
+.recipe-card {
+    display: flex;
+    flex-direction: column;
+    width: 198px; /* Final width set to 196px */
+    border: 1px solid #CAC8C5;
+    border-radius: 1px;
+    background: #FFF;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+    overflow: hidden;
+}
+
+/* Recipe image and placeholder styles */
+.recipe-image,
+.recipe-placeholder {
+    /* width: 100%; */
+    width: 196px !important;
+    height: 196px;
+    display: block;
+    object-fit: cover;
+}
+
+.recipe-placeholder {
+    background: #eee;
+}
+
+/* Card body containing text and button */
+.recipe-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Pushes button to the bottom */
+    align-items: flex-start;
+    height: 181px; /* Final height set to 181px */
+    padding: 12px;
+    align-self: stretch;
+    box-sizing: border-box; /* Ensures padding is included in height */
+}
+
+/* Recipe title styling */
+.recipe-title {
+    color: #1A1A1A;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.4px;
+    margin: 0;
+    align-self: stretch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2; /* Final setting: allows up to two lines */
+}
+
+/* Container for recipe metadata */
+.recipe-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    gap: 8px;
+}
+
+/* Styling for each individual meta item */
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Shared text style for all recipe details */
+.recipeDetailText {
+    color: #1A1A1A;
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+}
+
+/* Icon styling */
+.icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* VIEW RECIPE Button styling */
+.recipe-btn {
+    background: #1A1A1A;
+    color: #fff;
+    border: none;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+
+    height: 30px;
+    padding: 6px 8px;
+    gap: 4px;
+}
+
+.recipe-cta {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.recipe-btn:hover {
+    background: #333;
+}
+
+/* Removing the button icon */
+.btn-icon {
+    display: none;
+}

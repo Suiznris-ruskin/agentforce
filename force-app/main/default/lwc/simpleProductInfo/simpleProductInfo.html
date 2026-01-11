@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Image Gallery" icon-name="standard:photo">
+        <div class="slds-m-around_medium">
+            <lightning-carousel 
+                disable-auto-refresh="true"
+                disable-auto-scroll="true"
+                scroll-duration="300">
+                
+                <template for:each={carouselItems} for:item="item">
+                    <lightning-carousel-image 
+                        key={item.id}
+                        src={item.src} 
+                        header={item.header}
+                        description={item.description}
+                        alternative-text={item.alternativeText}
+                        href={item.href}>
+                    </lightning-carousel-image>
+                </template>
+            </lightning-carousel>
+        </div>
+    </lightning-card>
+</template>
